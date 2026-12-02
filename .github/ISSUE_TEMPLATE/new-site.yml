@@ -1,0 +1,24 @@
+name: Support another site or feature
+description: Ask for TikTok, Facebook, YouTube or a new switch.
+labels: [enhancement]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      placeholder: TikTok
+    validations:
+      required: true
+  - type: textarea
+    id: want
+    attributes:
+      label: What should be possible to switch off?
+      placeholder: The For You feed, autoplay, comments…
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I'd like to build this myself (see CONTRIBUTING.md)

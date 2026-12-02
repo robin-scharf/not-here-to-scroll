@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/robin-scharf/not-here-to-scroll/blob/main/docs/settings.schema.json",
+  "title": "Not Here to Scroll settings",
+  "description": "Generated from extension/core and extension/platforms by scripts/generate-schema.mjs. Do not edit by hand.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "banner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "message": {
+          "type": "string",
+          "maxLength": 140,
+          "default": "Did you really come here to scroll {site}?",
+          "description": "{site} is replaced by the site name."
+        },
+        "unlockDelaySeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "default": 10
+        }
+      }
+    },
+    "platforms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "linkedin": {
+          "type": "object",
+          "title": "LinkedIn",
+          "description": "Applies to linkedin.com and subdomains.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "scrollScreens": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 50,
+              "default": 1,
+              "description": "Screen heights you may scroll before the banner appears."
+            },
+            "snoozeMinutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 240,
+              "default": 5,
+              "description": "How long “keep scrolling” lasts."
+            },
+            "features": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "scrollBanner": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Ask before I keep scrolling",
+                  "description": "After a set number of screens, cover the page with a banner that asks whether you really came here to scroll."
+                },
+                "blockAutoplay": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Stop videos from playing by themselves",
+                  "description": "Videos and audio only play after you click them."
+                },
+                "hidePromoted": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Fold away promoted posts",
+                  "description": "Ads in the feed shrink to a one-line note you can click open."
+                },
+                "hideSuggested": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Fold away suggested posts",
+                  "description": "Posts from people you don't follow, which LinkedIn marks as Suggested."
+                },
+                "hideReactionPosts": {
+                  "type": "boolean",
+                  "default": false,
+                  "title": "Fold away “X likes this” posts",
+                  "description": "Posts that only show up because someone in your network reacted to them."
+                },
+                "onlyRecent": {
+                  "type": "boolean",
+                  "default": false,
+                  "title": "Fold away posts older than a day",
+                  "description": "LinkedIn no longer lets you sort the feed by date. This folds every post that is a day or more old, so only recent ones stay open."
+                },
+                "sortRecent": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Pick “Recent” when LinkedIn offers a sort menu",
+                  "description": "If your feed shows a Sort by menu, switch it to Recent. LinkedIn has removed this menu for many accounts; then this does nothing."
+                },
+                "hideFeed": {
+                  "type": "boolean",
+                  "default": false,
+                  "title": "Hide the home feed completely",
+                  "description": "The feed disappears. Messages, notifications, search, jobs and profiles still work."
+                },
+                "hideRightRail": {
+                  "type": "boolean",
+                  "default": false,
+                  "title": "Hide the right-hand column",
+                  "description": "Removes the news, games and ads column next to the feed."
+                }
+              }
+            }
+          }
+        },
+        "instagram": {
+          "type": "object",
+          "title": "Instagram",
+          "description": "Applies to instagram.com and subdomains.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "scrollScreens": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 50,
+              "default": 1,
+              "description": "Screen heights you may scroll before the banner appears."
+            },
+            "snoozeMinutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 240,
+              "default": 5,
+              "description": "How long “keep scrolling” lasts."
+            },
+            "features": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "scrollBanner": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Ask before I keep scrolling",
+                  "description": "After a set number of screens, cover the page with a banner that asks whether you really came here to scroll."
+                },
+                "blockAutoplay": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Stop videos from playing by themselves",
+                  "description": "Videos and audio only play after you click them."
+                },
+                "hideSuggestedPosts": {
+                  "type": "boolean",
+                  "default": true,
+                  "title": "Fold away suggested posts",
+                  "description": "Posts from accounts you don't follow shrink to a one-line note you can click open."
+                },
+                "hideReels": {
+                  "type": "boolean",
+                  "default": false,
+                  "title": "Hide Reels",
+                  "description": "Removes the Reels link and blanks the Reels page."
+                },
+                "hideExplore": {
+                  "type": "boolean",
+                  "default": false,
+                  "title": "Hide Explore",
+                  "description": "Removes the Explore link and blanks the Explore page."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "customSites": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Registrable domain such as reddit.com; subdomains are included."
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "scrollScreens": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 50,
+            "default": 1,
+            "description": "Screen heights you may scroll before the banner appears."
+          },
+          "snoozeMinutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240,
+            "default": 5,
+            "description": "How long “keep scrolling” lasts."
+          },
+          "features": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "scrollBanner": {
+                "type": "boolean",
+                "default": true,
+                "title": "Ask before I keep scrolling",
+                "description": "After a set number of screens, cover the page with a banner that asks whether you really came here to scroll."
+              },
+              "blockAutoplay": {
+                "type": "boolean",
+                "default": true,
+                "title": "Stop videos from playing by themselves",
+                "description": "Videos and audio only play after you click them."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

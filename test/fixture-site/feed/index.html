@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: LinkedIn-style feed</title>
+  <!--
+    A stand-in for linkedin.com/feed/ with the same structure the add-on
+    relies on (checked December 2026): main#workspace scrolls, posts are
+    [role=listitem] inside [data-testid=mainFeed], right column is
+    aside[aria-label=Aside]. All names and posts are made up.
+
+    Serve test/fixture-site and open /feed/ (see CONTRIBUTING.md).
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; }
+    #workspace { position: absolute; inset: 0; overflow-y: auto; display: flex; gap: 16px; justify-content: center; background: #f3f2ef; }
+    [data-testid="mainFeed"] { width: 520px; }
+    [role="listitem"] { background: #fff; border-radius: 8px; margin: 12px 0; padding: 12px; min-height: 260px; }
+    aside { width: 220px; background: #fff; margin-top: 12px; height: 400px; }
+  </style>
+  <script>
+    // Stand-in for the WebExtension API, so the real content scripts run here.
+    window.__store = {
+      settings: {
+        platforms: { linkedin: { scrollScreens: 1, snoozeMinutes: 5, features: {
+          hidePromoted: true, hideSuggested: true, hideReactionPosts: true, onlyRecent: true, hideRightRail: true, sortRecent: true,
+        } } },
+        banner: { unlockDelaySeconds: 2 },
+      },
+      snoozes: {},
+    };
+    window.__messages = [];
+    window.browser = {
+      storage: {
+        local: {
+          get: async (keys) => { const out = {}; for (const k of [].concat(keys)) if (k in __store) out[k] = __store[k]; return out; },
+          set: async (patch) => Object.assign(__store, patch),
+        },
+        onChanged: { addListener() {} },
+      },
+      runtime: { sendMessage: async (m) => __messages.push(m) },
+    };
+  </script>
+  <script src="/ext/core/registry.js"></script>
+  <script src="/ext/core/settings.js"></script>
+  <script>
+    // This page is served from 127.0.0.1; pretend it is linkedin.com.
+    const realMatch = NHTS.matchSite;
+    NHTS.matchSite = (settings) => realMatch(settings, "www.linkedin.com");
+  </script>
+  <script src="/ext/platforms/linkedin.js"></script>
+  <script src="/ext/platforms/instagram.js"></script>
+  <script src="/ext/platforms/coming-soon.js"></script>
+  <script src="/ext/content/dom.js"></script>
+  <script src="/ext/content/autoplay.js"></script>
+  <script src="/ext/content/scroll-banner.js"></script>
+  <script src="/ext/content/main.js"></script>
+</head>
+<body>
+  <main id="workspace">
+    <aside aria-label="Sidebar"><a href="/in/example">Your profile</a></aside>
+    <div role="list" data-testid="mainFeed" data-component-type="LazyColumn"></div>
+    <aside aria-label="Aside"><a href="/games/">Today's puzzle</a></aside>
+  </main>
+  <script>
+    const posts = [
+      { id: "normal-recent", header: "Alex Example", age: "2h" },
+      { id: "promoted", header: "Example Corp", label: "Promoted", age: "" },
+      { id: "suggested", header: "Sam Sample", label: "Suggested", age: "5h" },
+      { id: "reaction", header: "Jo Demo likes this", age: "3h" },
+      { id: "old", header: "Kim Placeholder", age: "3d" },
+      { id: "video", header: "Lee Fictional", age: "1h", video: true },
+      { id: "promoted-in-text", header: "Pat Test", age: "4h", body: "I got Promoted today, thanks everyone" },
+    ];
+    for (let i = 0; i < 4; i++) posts.push({ id: "filler-" + i, header: "Filler " + i, age: (i + 1) + "h" });
+    const feed = document.querySelector('[data-testid="mainFeed"]');
+    for (const p of posts) {
+      const item = document.createElement("div");
+      item.setAttribute("role", "listitem");
+      item.id = p.id;
+      item.innerHTML = `<div><span>${p.header}</span>${p.label ? `<div><span>${p.label}</span></div>` : ""}
+        <span>${p.age ? p.age + " • " : ""}</span><p>${p.body || "Example post text."}</p></div>`;
+      if (p.video) {
+        const v = document.createElement("video");
+        v.muted = true;
+        const c = document.createElement("canvas");
+        c.width = c.height = 8;
+        c.getContext("2d").fillRect(0, 0, 8, 8);
+        v.srcObject = c.captureStream(5);
+        item.append(v);
+        // Like LinkedIn: the page starts the video itself.
+        setTimeout(() => v.play().catch(() => {}), 600);
+      }
+      feed.append(item);
+    }
+  </script>
+</body>
+</html>

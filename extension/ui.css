@@ -1,0 +1,98 @@
+:root {
+  --bg: #fffdf8;
+  --card: #ffffff;
+  --fg: #1b1f1d;
+  --muted: #6b736f;
+  --line: #dfe6e3;
+  --soft: #eef3f1;
+  --accent: #1f6f5c;
+  --accent-hover: #185a4a;
+  --danger: #a33a2b;
+  --warn-bg: #fff4dc;
+  --warn-fg: #7a5200;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131716;
+    --card: #1a1f1d;
+    --fg: #e9eeec;
+    --muted: #9aa39f;
+    --line: #2c3532;
+    --soft: #222927;
+    --accent: #3fa78c;
+    --accent-hover: #4fbb9f;
+    --danger: #e07a6a;
+    --warn-bg: #3a3018;
+    --warn-fg: #f2d38e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 4px; }
+h3 { font-size: 14px; margin: 0; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border-radius: 9px; padding: 8px 14px; border: 1px solid transparent;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+.primary { background: var(--accent); color: #fff; }
+.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.secondary { background: var(--soft); color: var(--fg); border-color: var(--line); }
+.danger { background: transparent; color: var(--danger); border-color: var(--line); }
+input[type="text"], input[type="number"], textarea {
+  font: inherit; color: var(--fg); background: var(--soft);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px;
+}
+textarea { width: 100%; resize: vertical; }
+input[type="number"] { width: 76px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* toggles */
+.toggle { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+.toggle input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.toggle .label { font-weight: 600; }
+.toggle .desc { color: var(--muted); font-size: 12px; }
+
+/* popup */
+.popup { width: 320px; padding: 16px; }
+.popup .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.popup .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.popup .actions button { width: 100%; }
+.notice { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 8px 0; }
+
+/* options */
+.options { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+.options > header { margin-bottom: 24px; }
+section.block { margin-top: 32px; }
+section.block > .intro { margin-bottom: 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.card.soon { opacity: .6; }
+.card .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.card .numbers { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.card .numbers label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--soft); color: var(--muted); }
+.switch { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.switch input { accent-color: var(--accent); width: 16px; height: 16px; }
+.add { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.add input { flex: 1; min-width: 200px; }
+.row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.steps { counter-reset: step; display: grid; gap: 14px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.step h3::before { counter-increment: step; content: counter(step) ". "; color: var(--accent); }
+.changes { margin: 10px 0 0; padding-left: 18px; }
+.warnings { margin: 8px 0 0; padding-left: 18px; color: var(--warn-fg); }
+.status { min-height: 18px; margin-top: 8px; font-size: 13px; color: var(--accent); }
+.status.error { color: var(--danger); }
+footer { margin-top: 48px; font-size: 12px; color: var(--muted); }

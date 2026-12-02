@@ -1,0 +1,26 @@
+{
+  "name": "not-here-to-scroll",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox add-on that stops autoplay and asks if you really came to scroll.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robin-scharf/not-here-to-scroll.git"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "lint": "web-ext lint --source-dir extension",
+    "build": "web-ext build --source-dir extension --overwrite-dest",
+    "start": "web-ext run --source-dir extension --url https://www.linkedin.com/feed/",
+    "schema": "node scripts/generate-schema.mjs",
+    "check": "node scripts/generate-schema.mjs --check && npm test && npm run lint"
+  },
+  "devDependencies": {
+    "web-ext": "10.8.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
