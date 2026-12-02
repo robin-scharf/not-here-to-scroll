@@ -120,7 +120,16 @@
         );
         continue;
       }
-      box.append(siteCard(p.name, settings.platforms[p.id], p.id));
+      const tips = p.tips.length
+        ? el(
+            "div",
+            {},
+            ...p.tips.map((tip) =>
+              el("p", { className: "notice" }, tip.text + " ", el("a", { href: tip.url, target: "_blank", rel: "noopener", textContent: tip.linkText }))
+            )
+          )
+        : null;
+      box.append(siteCard(p.name, settings.platforms[p.id], p.id, tips));
     }
   }
 

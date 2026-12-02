@@ -19,9 +19,10 @@ On **LinkedIn** you can also, one switch each:
 | Fold away suggested posts | on |
 | Fold away “X likes this” posts | off |
 | Fold away posts older than a day | off |
-| Pick “Recent” when LinkedIn offers a sort menu | on |
 | Hide the home feed completely | off |
 | Hide the right-hand column (news, games, ads) | off |
+
+Want LinkedIn's newest posts first? LinkedIn has a setting for that: [Preferred feed view → Most recent posts](https://www.linkedin.com/mypreferences/d/settings/preferred-view). The add-on links to it from its settings.
 
 On **Instagram**: fold away suggested posts (on), hide Reels (off), hide Explore (off).
 
@@ -45,7 +46,7 @@ The add-on never calls an AI and never sends anything anywhere. The answer is ch
 
 ## Install
 
-- **Firefox Add-ons:** listing pending review.
+- **Firefox Add-ons:** not listed yet.
 - **From source:** `about:debugging#/runtime/this-firefox` → *Load Temporary Add-on…* → pick `extension/manifest.json`. It stays until Firefox restarts.
 
 Needs Firefox 140 or newer (desktop).
@@ -57,7 +58,7 @@ Everything runs in your browser. No analytics, no accounts, no network requests.
 ## Known limits
 
 - LinkedIn and Instagram change their pages often. When a feature stops working, please [open an issue](https://github.com/robin-scharf/not-here-to-scroll/issues).
-- LinkedIn has removed its *Sort by: Recent* menu for many accounts, and ignores `?sortBy=RECENT`. Use *Fold away posts older than a day* instead.
+- LinkedIn's feed has no *Sort by* menu any more and ignores `?sortBy=RECENT`. Newest-first is LinkedIn's own account setting (linked above); the add-on can't switch it for you.
 - Post labels are matched in English and German so far. Other languages: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Inspired by

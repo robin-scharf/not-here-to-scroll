@@ -1,8 +1,24 @@
 {
-  "categories": { "firefox": ["social-communication"] },
-  "summary": { "en-US": "Opened LinkedIn to check a message? Stops autoplay, folds away promoted posts, and asks if you really came to scroll. Works on Instagram and any site you add. Set it up by talking to any AI." },
-  "description": { "en-US": "Not Here to Scroll is for the moments you open LinkedIn or Instagram to do one thing.\n\n<b>On every site you guard</b>\n- After one screen of scrolling, a banner asks: \"Did you really come here to scroll LinkedIn?\" Close the tab, go back to the top, or keep scrolling for 5 minutes.\n- Videos only play when you click them.\n\n<b>LinkedIn</b>: fold away promoted, suggested and \"X likes this\" posts, fold away posts older than a day, hide the feed or the right-hand column. One switch each.\n\n<b>Instagram</b>: fold away suggested posts, hide Reels and Explore.\n\n<b>Any other site</b>: add it from the toolbar button. Firefox asks for access to that one site only.\n\n<b>Set up with AI</b>: describe what you want in your own words, copy the prompt into any AI assistant, paste the answer back. The add-on itself never contacts an AI or any server.\n\nNo tracking, no accounts, no network requests. Open source (GPL-3.0); TikTok and Facebook are next, and contributions are welcome.\n\nInspired by Scroll Control, LinkedIn Feed Blocker and Surfaced." },
-  "homepage": { "url": { "en-US": "https://github.com/robin-scharf/not-here-to-scroll" } },
-  "support_url": { "en-US": "https://github.com/robin-scharf/not-here-to-scroll/issues" },
-  "version": { "license": "GPL-3.0-only" }
+  "categories": {
+    "firefox": [
+      "social-communication"
+    ]
+  },
+  "summary": {
+    "en-US": "Opened LinkedIn to check a message? Stops autoplay, folds away promoted posts, and asks if you really came to scroll. Works on Instagram and any site you add. Set it up by talking to any AI."
+  },
+  "description": {
+    "en-US": "Not Here to Scroll is for the moments you open LinkedIn or Instagram to do one thing.\n\n<b>On every site you guard</b>\n- After one screen of scrolling, a banner asks: \"Did you really come here to scroll LinkedIn?\" Close the tab, go back to the top, or keep scrolling for 5 minutes.\n- Videos only play when you click them.\n\n<b>LinkedIn</b>: fold away promoted, suggested and \"X likes this\" posts, fold away posts older than a day, hide the feed or the right-hand column. One switch each. For a newest-first feed, the settings link straight to LinkedIn's own \"Most recent posts\" option.\n\n<b>Instagram</b>: fold away suggested posts, hide Reels and Explore.\n\n<b>Any other site</b>: add it from the toolbar button. Firefox asks for access to that one site only.\n\n<b>Set up with AI</b>: describe what you want in your own words, copy the prompt into any AI assistant, paste the answer back. The add-on itself never contacts an AI or any server.\n\nNo tracking, no accounts, no network requests. Open source (GPL-3.0); TikTok and Facebook are next, and contributions are welcome.\n\nInspired by Scroll Control, LinkedIn Feed Blocker and Surfaced."
+  },
+  "homepage": {
+    "url": {
+      "en-US": "https://github.com/robin-scharf/not-here-to-scroll"
+    }
+  },
+  "support_url": {
+    "en-US": "https://github.com/robin-scharf/not-here-to-scroll/issues"
+  },
+  "version": {
+    "license": "GPL-3.0-only"
+  }
 }

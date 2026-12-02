@@ -7,8 +7,9 @@
  *   documenting the feed container.
  * - The page scrolls inside main#workspace, not the window.
  * - The right column is aside[aria-label="Aside"] (games, ads, news).
- * - There is currently no "Sort by" menu on the feed for many accounts, and
- *   ?sortBy=RECENT is ignored. sortRecent only acts if the menu shows up.
+ * - The feed has no "Sort by" menu any more and ?sortBy=RECENT is ignored.
+ *   Newest-first is an account setting ("Preferred feed view"), linked from
+ *   the settings page via `tips`.
  * - Post labels ("Promoted", "Suggested", "X likes this") are matched by
  *   their exact text, an approach also used by JLI LinkedIn Declutter.
  */
@@ -40,6 +41,13 @@
     name: "LinkedIn",
     domains: ["linkedin.com"],
     scrollRoutes: [/^\/feed\/?$/],
+    tips: [
+      {
+        text: "Want the newest posts first? LinkedIn has its own setting: Preferred feed view → Most recent posts.",
+        url: "https://www.linkedin.com/mypreferences/d/settings/preferred-view",
+        linkText: "Open LinkedIn's feed setting",
+      },
+    ],
     features: {
       hidePromoted: {
         label: "Fold away promoted posts",
@@ -68,46 +76,13 @@
       onlyRecent: {
         label: "Fold away posts older than a day",
         description:
-          "LinkedIn no longer lets you sort the feed by date. This folds every post that is a day or more old, so only recent ones stay open.",
+          "Every post a day or more old shrinks to a one-line note. Pairs well with LinkedIn's own “Most recent posts” feed view.",
         default: false,
         run() {
           collapseWhere((p) => {
             const m = NHTS.dom.text(p).match(AGE);
             return !!m && /^(d|w|mo|yr)$/.test(m[2]);
           }, "Older post");
-        },
-      },
-      sortRecent: {
-        label: "Pick “Recent” when LinkedIn offers a sort menu",
-        description:
-          "If your feed shows a Sort by menu, switch it to Recent. LinkedIn has removed this menu for many accounts; then this does nothing.",
-        default: true,
-        run() {
-          let done = false;
-          NHTS.dom.watch(() => {
-            if (done || !isFeed()) return;
-            const button = [...document.querySelectorAll('button, [role="button"]')].find((b) =>
-              /^(sort by|sortieren nach)/i.test(NHTS.dom.text(b))
-            );
-            if (!button) return;
-            done = true;
-            if (/recent|neueste/i.test(NHTS.dom.text(button))) return;
-            button.click();
-            let tries = 0;
-            const pick = setInterval(() => {
-              const scope =
-                document.getElementById(button.getAttribute("aria-controls") || "") ||
-                button.closest('[class*="dropdown"]') ||
-                (button.parentElement && button.parentElement.parentElement);
-              const option =
-                scope &&
-                [...scope.querySelectorAll('[role="menuitem"], [role="option"], li, button, span')].find(
-                  (el) => el !== button && /^(recent|neueste)$/i.test(NHTS.dom.text(el))
-                );
-              if (option) option.click();
-              if (option || ++tries > 20) clearInterval(pick);
-            }, 150);
-          });
         },
       },
       hideFeed: {

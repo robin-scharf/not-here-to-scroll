@@ -93,13 +93,7 @@
                   "type": "boolean",
                   "default": false,
                   "title": "Fold away posts older than a day",
-                  "description": "LinkedIn no longer lets you sort the feed by date. This folds every post that is a day or more old, so only recent ones stay open."
-                },
-                "sortRecent": {
-                  "type": "boolean",
-                  "default": true,
-                  "title": "Pick “Recent” when LinkedIn offers a sort menu",
-                  "description": "If your feed shows a Sort by menu, switch it to Recent. LinkedIn has removed this menu for many accounts; then this does nothing."
+                  "description": "Every post a day or more old shrinks to a one-line note. Pairs well with LinkedIn's own “Most recent posts” feed view."
                 },
                 "hideFeed": {
                   "type": "boolean",

@@ -37,11 +37,12 @@
    * @param {string[]} def.domains     registrable domains, subdomains included
    * @param {RegExp[]} [def.scrollRoutes] paths where the scroll banner counts; omit for all paths
    * @param {boolean} [def.comingSoon] listed in the UI but not active yet
+   * @param {{text: string, url: string, linkText: string}[]} [def.tips] hints shown on the settings page
    * @param {Object<string, {label: string, description: string, default: boolean, run?: Function}>} [def.features]
    */
   NHTS.definePlatform = function definePlatform(def) {
     if (!/^[a-z][a-z0-9]*$/.test(def.id)) throw new Error("Bad platform id: " + def.id);
-    NHTS.platforms[def.id] = Object.assign({ features: {}, scrollRoutes: null, comingSoon: false }, def);
+    NHTS.platforms[def.id] = Object.assign({ features: {}, scrollRoutes: null, comingSoon: false, tips: [] }, def);
   };
 
   /** Platforms that are active, in registration order. */

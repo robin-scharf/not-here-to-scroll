@@ -18,6 +18,7 @@
     for (const p of NHTS.activePlatforms()) {
       lines.push(`  ${p.id} = ${p.name} (${p.domains.join(", ")})`);
       lines.push(...describe(NHTS.featuresFor(p.id)));
+      for (const tip of p.tips) lines.push(`    Note (not a setting, tell the user if relevant): ${tip.text} ${tip.url}`);
     }
     const soon = Object.values(NHTS.platforms).filter((p) => p.comingSoon);
     if (soon.length) lines.push(`Not supported yet (do not add): ${soon.map((p) => p.name).join(", ")}.`);
