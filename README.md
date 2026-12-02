@@ -46,7 +46,7 @@ The add-on never calls an AI and never sends anything anywhere. The answer is ch
 
 ## Install
 
-- **Firefox Add-ons:** not listed yet.
+- **Firefox Add-ons:** [addons.mozilla.org/firefox/addon/not-here-to-scroll](https://addons.mozilla.org/firefox/addon/not-here-to-scroll/) (in review, usually live within a day).
 - **From source:** `about:debugging#/runtime/this-firefox` → *Load Temporary Add-on…* → pick `extension/manifest.json`. It stays until Firefox restarts.
 
 Needs Firefox 140 or newer (desktop).
